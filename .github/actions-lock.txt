@@ -1,13 +1,13 @@
 # SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors
 # SPDX-License-Identifier: MIT
-c0f8f37741ba33fb813abc01506baa49 appstore-build-publish.yml
+f38dc60cbedf91bfe46d6d954db28185 appstore-build-publish.yml
 2581a67c5bcdcd570427e6d51db767d7 fixup.yml
-6fee712d5ad9a5351f4950a99dda38df lint-php-cs.yml
-cf07c9391c2a9539eafa92521ce1e86e lint-php.yml
-78bc99da4c15af37039352d748ad8cee phpunit-sqlite.yml
-2639f2b96989a4fcbb441ca8f1fecb2f pr-feedback.yml
-828b38c0b46fc4ef2f5ffa9a1b94d51b psalm-matrix.yml
-2dbec18233063b42f4d8e03bbb43671c reuse.yml
-f7e2850c7d7e0bb2e395f8f9d13c9b80 sync-workflow-templates.yml
-19ab9c47c8d96de93f37fab242c398cc block-unconventional-commits.yml
-bea8a43904976fa01f1e091046541b37 release-relay.yml
+4c8f561064a4c5401b533ff1999841c7 lint-php-cs.yml
+4cc11b792c378c4bf40c6027616a8913 lint-php.yml
+8354963ed4fb8e953c7487887cf8b839 phpunit-sqlite.yml
+6c0a6e9c7ea7e567d30669f96b387e17 pr-feedback.yml
+af5c2be42514e4f1fe82ea6f651ed0bb psalm-matrix.yml
+221cebeb13a95c8091aa717a63990be8 reuse.yml
+9cd7a228b701fc50652806ab1e62c68c sync-workflow-templates.yml
+f6872b1c1bc4b11e1c8e3387032e9ea9 block-unconventional-commits.yml
+3e3f2e8c60b239e731d4ebe4508aca65 release-relay.yml
