@@ -6,7 +6,7 @@ f38dc60cbedf91bfe46d6d954db28185 appstore-build-publish.yml
 4cc11b792c378c4bf40c6027616a8913 lint-php.yml
 8354963ed4fb8e953c7487887cf8b839 phpunit-sqlite.yml
 6c0a6e9c7ea7e567d30669f96b387e17 pr-feedback.yml
-af5c2be42514e4f1fe82ea6f651ed0bb psalm-matrix.yml
+c4c305e03337fe5ca5788619d2194b96 psalm-matrix.yml
 221cebeb13a95c8091aa717a63990be8 reuse.yml
 b80caa55ba1b5c2e290781536246b098 sync-workflow-templates.yml
 f6872b1c1bc4b11e1c8e3387032e9ea9 block-unconventional-commits.yml
