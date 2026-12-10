@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OCA\LimitLoginToIp\Controller;
 
 use OCA\LimitLoginToIp\AppInfo\Application;
+use OCA\LimitLoginToIp\AuditLog\Operation;
 use OCA\LimitLoginToIp\Settings\LimitSettings;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\ApiRoute;
@@ -17,6 +18,7 @@ use OCP\AppFramework\Http\Attribute\AuthorizedAdminSetting;
 use OCP\AppFramework\Http\Attribute\PasswordConfirmationRequired;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\OCSController;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IAppConfig;
 use OCP\IL10N;
 use OCP\IRequest;
@@ -30,6 +32,7 @@ class SettingsController extends OCSController {
 		IRequest $request,
 		private readonly IAppConfig $appConfig,
 		private readonly IL10N $l,
+		private readonly IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -61,6 +64,9 @@ class SettingsController extends OCSController {
 
 		$allowedRangesString = implode(',', $allowedRanges);
 		$this->appConfig->setValueString(Application::APP_ID, Application::CONFIG_KEY_RANGES, $allowedRangesString);
+		$this->eventDispatcher->dispatchTyped(Operation::IpRangesUpdated->event('Allowed login IP ranges were changed to "%s"', [
+			'allowedRanges' => $allowedRangesString,
+		]));
 
 		return new DataResponse(['allowedRanges' => $allowedRanges]);
 	}

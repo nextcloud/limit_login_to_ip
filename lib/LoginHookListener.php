@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace OCA\LimitLoginToIp;
 
+use OCA\LimitLoginToIp\AuditLog\Operation;
 use OCP\EventDispatcher\Event;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\EventDispatcher\IEventListener;
 use OCP\User\Events\BeforeUserLoggedInEvent;
 use Override;
@@ -22,6 +24,7 @@ final readonly class LoginHookListener implements IEventListener {
 	public function __construct(
 		private IsRequestAllowed $isRequestAllowed,
 		private LoggerInterface $logger,
+		private IEventDispatcher $eventDispatcher,
 	) {
 	}
 
@@ -35,6 +38,11 @@ final readonly class LoginHookListener implements IEventListener {
 			'username' => $event->getUsername(),
 			'backend' => $event->getBackend(),
 		]);
+		$backend = $event->getBackend();
+		$this->eventDispatcher->dispatchTyped(Operation::LoginBlocked->event('Login of %s was blocked by the IP range restriction (Apache backend: %s)', [
+			'loginName' => $event->getUsername(),
+			'backend' => $backend === null ? null : $backend::class,
+		]));
 		http_response_code(403);
 		exit;
 	}
