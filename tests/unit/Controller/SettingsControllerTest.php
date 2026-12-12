@@ -10,11 +10,14 @@ declare(strict_types=1);
 namespace OCA\LimitLoginToIp\Tests\Unit\Controller;
 
 use OCA\LimitLoginToIp\AppInfo\Application;
+use OCA\LimitLoginToIp\AuditLog\Operation;
 use OCA\LimitLoginToIp\Controller\SettingsController;
 use OCP\AppFramework\Http;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IAppConfig;
 use OCP\IL10N;
 use OCP\IRequest;
+use OCP\Log\Audit\CriticalActionPerformedEvent;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -28,17 +31,21 @@ class SettingsControllerTest extends TestCase {
 	/** @var IL10N|MockObject */
 	private $l;
 
+	/** @var IEventDispatcher|MockObject */
+	private $eventDispatcher;
+
 	private SettingsController $controller;
 
 	protected function setUp(): void {
 		$this->request = $this->createMock(IRequest::class);
 		$this->appConfig = $this->createMock(IAppConfig::class);
 		$this->l = $this->createMock(IL10N::class);
+		$this->eventDispatcher = $this->createMock(IEventDispatcher::class);
 
 		// pass the translation key straight through so we can assert on it
 		$this->l->method('t')->willReturnArgument(0);
 
-		$this->controller = new SettingsController(Application::APP_ID, $this->request, $this->appConfig, $this->l);
+		$this->controller = new SettingsController(Application::APP_ID, $this->request, $this->appConfig, $this->l, $this->eventDispatcher);
 	}
 
 	/**
@@ -63,6 +70,32 @@ class SettingsControllerTest extends TestCase {
 
 		$this->assertSame(Http::STATUS_OK, $response->getStatus());
 		$this->assertSame(['allowedRanges' => ['1.2.3.4/24', '10.0.0.0/8']], $response->getData());
+	}
+
+	public function testUpdateDispatchesAuditEvent(): void {
+		$this->stubStored('10.0.0.0/8');
+		$auditEvent = null;
+		$this->eventDispatcher->expects($this->once())
+			->method('dispatchTyped')
+			->willReturnCallback(function (CriticalActionPerformedEvent $event) use (&$auditEvent): void {
+				$auditEvent = $event;
+			});
+
+		$this->controller->updateIpRanges(['10.0.0.0/8', '1.2.3.4/32']);
+
+		$this->assertInstanceOf(CriticalActionPerformedEvent::class, $auditEvent);
+		$this->assertSame('Allowed login IP ranges were changed to "%s"', $auditEvent->getLogMessage());
+		$this->assertSame(['allowedRanges' => '10.0.0.0/8,1.2.3.4/32'], $auditEvent->getParameters());
+		if (method_exists($auditEvent, 'getOperation')) {
+			$this->assertSame(Operation::IpRangesUpdated->value, $auditEvent->getOperation());
+		}
+	}
+
+	public function testInvalidRangeDoesNotDispatchAuditEvent(): void {
+		$this->stubStored('');
+		$this->eventDispatcher->expects($this->never())->method('dispatchTyped');
+
+		$this->controller->updateIpRanges(['garbage']);
 	}
 
 	public function testEmptyStoreInvalidRangeReturns400AndDoesNotStore(): void {
