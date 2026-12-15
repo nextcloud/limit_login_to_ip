@@ -5,7 +5,7 @@
 4c8f561064a4c5401b533ff1999841c7 lint-php-cs.yml
 4cc11b792c378c4bf40c6027616a8913 lint-php.yml
 8354963ed4fb8e953c7487887cf8b839 phpunit-sqlite.yml
-d99ff10947d45daebbba83dec928eea3 pr-feedback.yml
+c0309c46b2599b0b071961a28fa3e3e8 pr-feedback.yml
 c4c305e03337fe5ca5788619d2194b96 psalm-matrix.yml
 5e9f2d17ce026870ff3644530d2405f6 reuse.yml
 b80caa55ba1b5c2e290781536246b098 sync-workflow-templates.yml
