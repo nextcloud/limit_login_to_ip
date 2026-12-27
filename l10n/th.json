@@ -1,5 +1,8 @@
 { "translations": {
+    "Delete {range}" : "?? {range}",
     "Delete" : "ลบ",
+    "IP address" : "ที่อยู่ IP",
+    "Mask" : "มาสก์",
     "Add" : "เพิ่ม"
 },"pluralForm" :"nplurals=1; plural=0;"
 }
